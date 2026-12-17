@@ -44,3 +44,5 @@ Setiap perubahan yang di-push ke `main` otomatis tayang dalam 1–2 menit.
 - Ganti semester / tahun ajaran, atau tutup kuesioner → `config.js`.
 - Tambah/ubah santri → `santri.js`.
 - Tambah pertanyaan → `pertanyaan.js` (beri `id` baru, mis. `q17`). Jangan ganti `id` lama setelah kuesioner berjalan.
+
+> **Penting setelah mengubah `config.js`, `santri.js`, atau `pertanyaan.js`:** ganti angka `?v=...` pada tag `<script>` di `index.html` dan `rekap.html` (misalnya dengan tanggal dan jam saat itu). Tanpa ini, HP wali bisa tetap memakai versi lama dari cache.
