@@ -222,7 +222,7 @@
 
   // ---------- Render ----------
   const kelasSel = $('kelasSantri'), santriSel = $('namaSantri');
-  Object.keys(SANTRI).forEach(k => kelasSel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">${esc(k)}</option>`));
+  Object.keys(SANTRI).forEach(k => kelasSel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">Kelas ${esc(k)}</option>`));
 
   function isiSantri(pilih) {
     const daftar = (SANTRI[kelasSel.value] || []).slice().sort((a, b) => a.localeCompare(b, 'id'));

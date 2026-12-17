@@ -141,7 +141,7 @@
       const n = new Set(rk.map(r => nilai(r, 'Nama Santri'))).size;
       const v = rata(rk.map(r => Number(nilai(r, 'Rata-rata Skala'))));
       return `<div>
-        <div class="flex justify-between text-sm mb-1"><span class="font-medium">${esc(k)}</span>
+        <div class="flex justify-between text-sm mb-1"><span class="font-medium">Kelas ${esc(k)}</span>
           <span class="text-slate-500 tnum">${n}/${l.length} · rata-rata ${rk.length ? v.toFixed(2) : '–'}</span></div>
         <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full bg-emerald-600" style="width:${n / l.length * 100}%"></div></div>
       </div>`;
@@ -156,13 +156,13 @@
         <div class="flex-1 h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full bg-amber-500" style="width:${n / maks * 100}%"></div></div>
         <b class="tnum w-6 text-right">${n}</b></div>`).join('') : '<p class="text-sm text-slate-500">Belum ada data.</p>';
 
-    $('filterKelas').innerHTML = '<option value="">Semua kelas</option>' + Object.keys(SANTRI).map(k => `<option>${esc(k)}</option>`).join('');
+    $('filterKelas').innerHTML = '<option value="">Semua kelas</option>' + Object.keys(SANTRI).map(k => `<option value="${esc(k)}">Kelas ${esc(k)}</option>`).join('');
     komentar();
 
     $('belum').innerHTML = Object.entries(SANTRI).map(([k, l]) => {
       const sudah = new Set(B.filter(r => nilai(r, 'Kelas') === k).map(r => nilai(r, 'Nama Santri')));
       const sisa = l.filter(n => !sudah.has(n)).sort();
-      return `<div><p class="font-semibold mb-1">${esc(k)} <span class="text-slate-400 font-normal">(${sisa.length})</span></p>
+      return `<div><p class="font-semibold mb-1">Kelas ${esc(k)} <span class="text-slate-400 font-normal">(${sisa.length})</span></p>
         <p class="text-slate-600 leading-relaxed">${sisa.length ? sisa.map(esc).join(', ') : '<span class="text-emerald-700">Semua sudah mengisi ✓</span>'}</p></div>`;
     }).join('');
   }
