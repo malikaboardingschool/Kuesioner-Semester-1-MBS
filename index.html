@@ -116,6 +116,11 @@
                 <option value="" disabled selected>Pilih kelas terlebih dahulu</option>
               </select>
             </div>
+            <div id="kotakNamaLain" class="hidden md:col-span-2 soal rounded-lg border border-transparent">
+              <label for="namaSantriLain" class="block text-sm font-medium mb-1">Tulis nama lengkap santri <span class="text-red-500">*</span></label>
+              <input id="namaSantriLain" name="namaSantriLain" placeholder="Nama lengkap putra/putri Ayah Bunda"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none">
+            </div>
           </div>
         </section>
 
@@ -224,16 +229,30 @@
   const kelasSel = $('kelasSantri'), santriSel = $('namaSantri');
   Object.keys(SANTRI).forEach(k => kelasSel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">Kelas ${esc(k)}</option>`));
 
+  const LAIN = '__lain__';
   function isiSantri(pilih) {
+    const ada = !!kelasSel.value;
     const daftar = (SANTRI[kelasSel.value] || []).slice().sort((a, b) => a.localeCompare(b, 'id'));
     santriSel.innerHTML = '<option value="" disabled selected>— Pilih nama santri —</option>' +
-      daftar.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
-    santriSel.disabled = !daftar.length;
-    santriSel.classList.toggle('bg-slate-100', !daftar.length);
-    santriSel.classList.toggle('bg-white', !!daftar.length);
+      daftar.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') +
+      (ada ? `<option value="${LAIN}">✏️ Nama tidak ada di daftar, tulis sendiri</option>` : '');
+    santriSel.disabled = !ada;
+    santriSel.classList.toggle('bg-slate-100', !ada);
+    santriSel.classList.toggle('bg-white', ada);
     if (pilih) santriSel.value = pilih;
+    aturNamaLain();
   }
+  // Tampilkan kolom nama manual bila wali memilih "tulis sendiri"
+  function aturNamaLain(fokus) {
+    const lain = santriSel.value === LAIN;
+    $('kotakNamaLain').classList.toggle('hidden', !lain);
+    $('namaSantriLain').required = lain;
+    if (fokus === true && lain) $('namaSantriLain').focus();
+  }
+  const namaSantri = () => santriSel.value === LAIN
+    ? $('namaSantriLain').value.trim().replace(/\s+/g, ' ') : santriSel.value;
   kelasSel.addEventListener('change', () => isiSantri());
+  santriSel.addEventListener('change', () => aturNamaLain(true));
 
   let no = 0;
   const htmlBagian = b => `
@@ -317,8 +336,8 @@
     if (!periksa(aktif)) return;
     if (aktif === 0) {
       const sudah = JSON.parse(localStorage.getItem(KUNCI_TERKIRIM) || '[]');
-      if (sudah.includes(santriSel.value) &&
-          !confirm(`Evaluasi untuk ${santriSel.value} sudah pernah dikirim dari perangkat ini. Tetap isi lagi?`)) return;
+      if (sudah.includes(namaSantri()) &&
+          !confirm(`Evaluasi untuk ${namaSantri()} sudah pernah dikirim dari perangkat ini. Tetap isi lagi?`)) return;
     }
     tampil(aktif + 1);
   });
@@ -369,7 +388,7 @@
     const data = new URLSearchParams();
     const ambil = {
       semester: K.SEMESTER, tahun_ajaran: K.TAHUN_AJARAN, rata_rata: rata.toFixed(2),
-      prioritas: fd.getAll('prioritas').join(', '), bersedia: fd.get('bersedia') ? 'Ya' : 'Tidak'
+      namaSantri: namaSantri(), prioritas: fd.getAll('prioritas').join(', '), bersedia: fd.get('bersedia') ? 'Ya' : 'Tidak'
     };
     kolom.forEach(([k]) => data.append(k, k in ambil ? ambil[k] : (fd.get(k) || '').toString().trim()));
     data.append('_kolom', JSON.stringify(kolom));
@@ -385,10 +404,10 @@
         await new Promise(r => setTimeout(r, 800));
       }
       const sudah = JSON.parse(localStorage.getItem(KUNCI_TERKIRIM) || '[]');
-      sudah.push(fd.get('namaSantri'));
+      sudah.push(namaSantri());
       localStorage.setItem(KUNCI_TERKIRIM, JSON.stringify(sudah));
       localStorage.removeItem(KUNCI_DRAF);
-      $('namaTerkirim').textContent = fd.get('namaSantri');
+      $('namaTerkirim').textContent = namaSantri();
       $('modalSukses').classList.remove('hidden');
     } catch (err) {
       console.error(err);
@@ -405,8 +424,7 @@
     const wali = $('namaWali').value, hub = form.querySelector('input[name=hubungan]:checked'), wa = $('noWa').value;
     form.reset();
     $('namaWali').value = wali; $('noWa').value = wa; if (hub) hub.checked = true;
-    isiSantri();
-    kelasSel.value = ''; santriSel.disabled = true;
+    kelasSel.value = ''; isiSantri();
     $('modalSukses').classList.add('hidden');
     simpanDraf();
     tampil(0);

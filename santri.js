@@ -91,7 +91,7 @@ window.DATA_SANTRI = {
         "Nouva Rahmania Sulthonah", "Nyimas Aisyah Syakira", "Salma Sayyida", "Saskia Pratama", "Siti Bizmy Maulidina",
         "Siti Mimi Najamiyyah", "Syahlia Anggrainy", "Vania Putri Fitriyah"
     ],
-    "11.1": [
+    "11 IPA": [
         "Ahmad Rafli Dhani Muzakki", "Akmal Ihsan Huwaidi", "Albisna Zinata Ababil", "Amelinda Nur Febrina", "Amira Azzarine",
         "Asyraf Fairuz Mumtaz", "Aulia Zahra Nur Sakinah", "Bayanaca Qotthon Elbarca", "Charli Andestian", "Citra Aulia Saputra",
         "Egidhea Sakha Gendis", "Faiha Ulayya", "Irsyad Haitami Fajrin", "Keysha Hana Alzena", "Khansa Avicenna",
@@ -99,7 +99,7 @@ window.DATA_SANTRI = {
         "Ratu Syahlina Samlawi", "Siti Aulia Rahma", "Syifa Az Zahra", "Vicky Fadilah Lutfiyana", "Virly Evelyn Dean Zahra",
         "Yolanda Febriani", "Yuha Rizqiyatul Muyassaroh", "Zahiratul Aisyi", "Zulfa Nurul Fauziah"
     ],
-    "11.2": [
+    "11 IPS": [
         "Adhwa Arsya Gatfan", "Afa Zaidan Putra Tamba", "Alfina Dhiya Ulhaq", "Anjeli Ghenia Asmedi", "Attiq Muzaki Ibrahim",
         "Bazyli Rafif Azka", "Callysta Zhahira", "Cinta Vineysha", "Danendra Apta Kayana", "Dhafinzha Muhammad Fakhri",
         "Fasabbi Haqiqie Pramada Rozak", "Kanaya Azzalea Maulida", "Kayla Putri Az Zahra", "Kesya Anastasya Putri", "Muhamad Rafka Alvaro",
