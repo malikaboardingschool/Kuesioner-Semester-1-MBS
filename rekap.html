@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Rekap Evaluasi Semester 1 · MBS</title>
+<link rel="icon" href="https://iili.io/FsLlXA7.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'] } } } }</script>
+<style> body{background:#f1f5f9} .tnum{font-variant-numeric:tabular-nums} </style>
+</head>
+<body class="antialiased text-slate-800 min-h-screen">
+<header class="bg-gradient-to-br from-blue-900 to-blue-700 text-white px-4 py-6">
+  <div class="max-w-6xl mx-auto flex items-center gap-4">
+    <img src="https://iili.io/FsLlXA7.png" alt="" class="w-12 h-12 bg-white rounded-full p-1">
+    <div class="flex-1">
+      <h1 class="text-xl md:text-2xl font-bold">Rekap Evaluasi Wali Santri</h1>
+      <p class="text-blue-100 text-sm" id="subjudul"></p>
+    </div>
+    <button id="btnMuat" class="hidden text-sm bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"><i class="fas fa-rotate mr-1"></i>Muat ulang</button>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-6">
+  <form id="masuk" class="max-w-sm mx-auto bg-white rounded-2xl shadow p-6 mt-10">
+    <h2 class="font-semibold mb-1">Khusus pengelola</h2>
+    <p class="text-sm text-slate-500 mb-4">Masukkan kata sandi rekap (REKAP_KEY di Apps Script).</p>
+    <input id="kunci" type="password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 mb-3" autocomplete="current-password">
+    <button class="w-full bg-blue-800 text-white rounded-lg py-2 font-semibold">Buka rekap</button>
+    <p id="galat" class="text-sm text-red-600 mt-3"></p>
+  </form>
+
+  <div id="isi" class="hidden space-y-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kartu"></div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <section class="bg-white rounded-2xl shadow-sm p-5">
+        <h2 class="font-semibold mb-1">Rata-rata per aspek</h2>
+        <p class="text-xs text-slate-500 mb-4">Skala 1–4. Merah = perlu perhatian (&lt; 3).</p>
+        <div id="aspek" class="space-y-2.5"></div>
+      </section>
+      <div class="space-y-6">
+        <section class="bg-white rounded-2xl shadow-sm p-5">
+          <h2 class="font-semibold mb-4">Partisipasi per kelas</h2>
+          <div id="kelas" class="space-y-3"></div>
+        </section>
+        <section class="bg-white rounded-2xl shadow-sm p-5">
+          <h2 class="font-semibold mb-4">Program yang paling diminta ditingkatkan</h2>
+          <div id="prioritas" class="space-y-2"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="bg-white rounded-2xl shadow-sm p-5">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <h2 class="font-semibold flex-1">Masukan tertulis</h2>
+        <select id="filterKelas" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm"></select>
+        <select id="filterJenis" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm">
+          <option>Saran</option><option>Kendala</option><option>Hal Terbaik</option><option>Harapan Semester 2</option>
+        </select>
+      </div>
+      <div id="komentar" class="divide-y max-h-[32rem] overflow-auto"></div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-5">
+      <h2 class="font-semibold mb-1">Santri yang walinya belum mengisi</h2>
+      <p class="text-xs text-slate-500 mb-4">Untuk diingatkan lewat grup kelas.</p>
+      <div id="belum" class="grid md:grid-cols-3 gap-4 text-sm"></div>
+    </section>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="santri.js"></script>
+<script src="pertanyaan.js"></script>
+<script>
+(() => {
+  const K = window.KONFIG, SANTRI = window.DATA_SANTRI;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const rata = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  $('subjudul').textContent = `${K.SEMESTER} · TA ${K.TAHUN_AJARAN}`;
+  let data = null;
+
+  async function muat() {
+    const kunci = sessionStorage.getItem('mbs-rekap-kunci');
+    if (!kunci) return;
+    if (!K.SCRIPT_URL) { $('galat').textContent = 'SCRIPT_URL di config.js belum diisi.'; return; }
+    $('galat').textContent = 'Memuat...';
+    try {
+      const r = await fetch(K.SCRIPT_URL + '?key=' + encodeURIComponent(kunci));
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      data = j; $('galat').textContent = '';
+      $('masuk').classList.add('hidden'); $('isi').classList.remove('hidden'); $('btnMuat').classList.remove('hidden');
+      gambar();
+    } catch (e) {
+      sessionStorage.removeItem('mbs-rekap-kunci');
+      $('galat').textContent = 'Gagal memuat: ' + e.message;
+    }
+  }
+  $('masuk').addEventListener('submit', e => { e.preventDefault(); sessionStorage.setItem('mbs-rekap-kunci', $('kunci').value); muat(); });
+  $('btnMuat').addEventListener('click', muat);
+
+  function gambar() {
+    const J = data.judul, B = data.baris;
+    const kol = n => J.indexOf(n);
+    const nilai = (r, n) => r[kol(n)];
+    const totalSantri = Object.values(SANTRI).reduce((a, l) => a + l.length, 0);
+    const unik = new Set(B.map(r => nilai(r, 'Kelas') + '|' + nilai(r, 'Nama Santri')));
+    const nps = B.map(r => Number(nilai(r, 'Skor Rekomendasi (0-10)'))).filter(n => !isNaN(n));
+    const skorNps = nps.length ? Math.round((nps.filter(n => n >= 9).length - nps.filter(n => n <= 6).length) / nps.length * 100) : 0;
+    const puas = B.filter(r => /Puas/.test(nilai(r, 'Kepuasan Umum')) && !/Tidak|Kurang/.test(nilai(r, 'Kepuasan Umum'))).length;
+
+    const kartu = [
+      ['Jawaban masuk', data.total, `${unik.size} dari ${totalSantri} santri (${Math.round(unik.size / totalSantri * 100)}%)`, 'fa-inbox'],
+      ['Rata-rata skala', rata(B.map(r => Number(nilai(r, 'Rata-rata Skala')))).toFixed(2), 'dari 4,00', 'fa-star'],
+      ['Puas / sangat puas', B.length ? Math.round(puas / B.length * 100) + '%' : '–', 'kepuasan umum', 'fa-face-smile'],
+      ['Skor rekomendasi (NPS)', nps.length ? skorNps : '–', '−100 s.d. +100', 'fa-bullhorn']
+    ];
+    $('kartu').innerHTML = kartu.map(([a, b, c, i]) => `
+      <div class="bg-white rounded-2xl shadow-sm p-4">
+        <p class="text-xs text-slate-500"><i class="fas ${i} mr-1"></i>${a}</p>
+        <p class="text-2xl font-bold tnum mt-1">${esc(b)}</p>
+        <p class="text-xs text-slate-500">${esc(c)}</p>
+      </div>`).join('');
+
+    const aspek = J.map((j, i) => [j, i]).filter(([j]) => /^Q\d+ /.test(j))
+      .map(([j, i]) => [j.replace(/^Q\d+ /, ''), rata(B.map(r => Number(r[i])).filter(Boolean))]);
+    $('aspek').innerHTML = aspek.map(([t, v]) => `
+      <div>
+        <div class="flex justify-between gap-3 text-xs mb-1"><span class="text-slate-600">${esc(t)}</span><b class="tnum ${v < 3 ? 'text-red-600' : 'text-slate-800'}">${v.toFixed(2)}</b></div>
+        <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full ${v < 3 ? 'bg-red-500' : 'bg-blue-700'}" style="width:${v / 4 * 100}%"></div></div>
+      </div>`).join('');
+
+    $('kelas').innerHTML = Object.entries(SANTRI).map(([k, l]) => {
+      const rk = B.filter(r => nilai(r, 'Kelas') === k);
+      const n = new Set(rk.map(r => nilai(r, 'Nama Santri'))).size;
+      const v = rata(rk.map(r => Number(nilai(r, 'Rata-rata Skala'))));
+      return `<div>
+        <div class="flex justify-between text-sm mb-1"><span class="font-medium">${esc(k)}</span>
+          <span class="text-slate-500 tnum">${n}/${l.length} · rata-rata ${rk.length ? v.toFixed(2) : '–'}</span></div>
+        <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full bg-emerald-600" style="width:${n / l.length * 100}%"></div></div>
+      </div>`;
+    }).join('');
+
+    const hit = {};
+    B.forEach(r => String(nilai(r, 'Prioritas Ditingkatkan') || '').split(',').map(s => s.trim()).filter(Boolean).forEach(p => hit[p] = (hit[p] || 0) + 1));
+    const urut = Object.entries(hit).sort((a, b) => b[1] - a[1]);
+    const maks = urut.length ? urut[0][1] : 1;
+    $('prioritas').innerHTML = urut.length ? urut.map(([p, n]) => `
+      <div class="flex items-center gap-3 text-sm"><span class="w-36 shrink-0 text-slate-600">${esc(p)}</span>
+        <div class="flex-1 h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full bg-amber-500" style="width:${n / maks * 100}%"></div></div>
+        <b class="tnum w-6 text-right">${n}</b></div>`).join('') : '<p class="text-sm text-slate-500">Belum ada data.</p>';
+
+    $('filterKelas').innerHTML = '<option value="">Semua kelas</option>' + Object.keys(SANTRI).map(k => `<option>${esc(k)}</option>`).join('');
+    komentar();
+
+    $('belum').innerHTML = Object.entries(SANTRI).map(([k, l]) => {
+      const sudah = new Set(B.filter(r => nilai(r, 'Kelas') === k).map(r => nilai(r, 'Nama Santri')));
+      const sisa = l.filter(n => !sudah.has(n)).sort();
+      return `<div><p class="font-semibold mb-1">${esc(k)} <span class="text-slate-400 font-normal">(${sisa.length})</span></p>
+        <p class="text-slate-600 leading-relaxed">${sisa.length ? sisa.map(esc).join(', ') : '<span class="text-emerald-700">Semua sudah mengisi ✓</span>'}</p></div>`;
+    }).join('');
+  }
+
+  function komentar() {
+    const J = data.judul, kls = $('filterKelas').value, jenis = $('filterJenis').value;
+    const ik = J.indexOf('Kelas'), ij = J.indexOf(jenis), iw = J.indexOf('Waktu Kirim');
+    const list = data.baris.filter(r => (!kls || r[ik] === kls) && String(r[ij] || '').trim()).reverse();
+    $('komentar').innerHTML = list.length ? list.map(r => `
+      <div class="py-3"><p class="text-xs text-slate-500 mb-1">${esc(r[ik])} · ${new Date(r[iw]).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</p>
+      <p class="text-sm whitespace-pre-line">${esc(r[ij])}</p></div>`).join('') : '<p class="text-sm text-slate-500 py-3">Belum ada masukan.</p>';
+  }
+  $('filterKelas').addEventListener('change', komentar);
+  $('filterJenis').addEventListener('change', komentar);
+  muat();
+})();
+</script>
+</body>
+</html>

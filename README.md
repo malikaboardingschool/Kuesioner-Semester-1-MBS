@@ -1,0 +1,46 @@
+# Kuesioner Evaluasi Semester 1 — Malika Islamic Boarding School
+
+Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban masuk otomatis ke **Google Sheets** lewat Google Apps Script.
+
+| File | Isi |
+|---|---|
+| `index.html` | Formulir untuk wali santri (4 langkah) |
+| `rekap.html` | Rekap untuk pengelola (pakai kata sandi) |
+| `config.js` | **Pengaturan**: URL Apps Script, semester, tahun ajaran, buka/tutup |
+| `santri.js` | Daftar kelas & nama santri |
+| `pertanyaan.js` | Daftar pertanyaan skala 1–4 |
+| `apps-script/Code.gs` | Kode untuk Google Apps Script |
+
+## Fitur
+- 4 langkah dengan bilah progres, nyaman diisi dari HP.
+- 16 pertanyaan skala (akademik, tahfidz, ibadah, adab, bahasa, asrama, adaptasi, makanan, kebersihan, kesehatan, keamanan, ekskul, komunikasi, rapor, administrasi).
+- Kepuasan umum + skor rekomendasi 0–10 (NPS) + prioritas program Semester 2.
+- Jawaban tersimpan otomatis di perangkat (aman bila halaman tertutup).
+- Peringatan bila santri yang sama sudah pernah diisi dari perangkat itu; tombol "Isi untuk santri lain" untuk wali dengan lebih dari satu anak.
+- Kolom Google Sheets dibuat otomatis mengikuti pertanyaan.
+- Halaman rekap: partisipasi per kelas, rata-rata per aspek, NPS, prioritas, masukan tertulis, dan **daftar santri yang walinya belum mengisi**.
+
+## 1. Sambungkan ke Google Sheets (sekali saja)
+1. Buat Google Sheets baru, misalnya *Evaluasi Wali Santri Semester 1 2026/2027*.
+2. **Ekstensi → Apps Script**. Hapus isi editor, tempel seluruh isi `apps-script/Code.gs`, simpan.
+3. **Project Settings (ikon roda gigi) → Script Properties → Add script property**:
+   `REKAP_KEY` = kata sandi untuk halaman rekap (bebas, jangan dibagikan).
+4. **Deploy → New deployment → Select type: Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+   Klik Deploy, izinkan akses, lalu salin **Web app URL** (berakhiran `/exec`).
+5. Tempel URL itu di `config.js` pada `SCRIPT_URL`, lalu commit & push.
+
+> Bila `Code.gs` diubah nanti: **Deploy → Manage deployments → Edit → Version: New version**, agar URL tetap sama.
+
+## 2. GitHub Pages
+Repo → **Settings → Pages → Source: Deploy from a branch → `main` / root** → Save.
+Formulir: `https://<akun>.github.io/<nama-repo>/`
+Rekap: `https://<akun>.github.io/<nama-repo>/rekap.html`
+
+Setiap perubahan yang di-push ke `main` otomatis tayang dalam 1–2 menit.
+
+## Mengubah isi
+- Ganti semester / tahun ajaran, atau tutup kuesioner → `config.js`.
+- Tambah/ubah santri → `santri.js`.
+- Tambah pertanyaan → `pertanyaan.js` (beri `id` baru, mis. `q17`). Jangan ganti `id` lama setelah kuesioner berjalan.

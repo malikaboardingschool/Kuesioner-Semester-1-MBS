@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuesioner Evaluasi Semester 1 · Malika Islamic Boarding School</title>
+<meta name="description" content="Kuesioner evaluasi Semester 1 untuk Ayah Bunda wali santri Malika Islamic Boarding School.">
+<link rel="icon" href="https://iili.io/FsLlXA7.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter', 'sans-serif'] },
+      colors: { malika: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' } }
+    } }
+  }
+</script>
+<style>
+  body { background:#f1f5f9; }
+  .skala input:checked + span { border-color:#1e40af; background:#eff6ff; color:#1e3a8a; box-shadow:0 0 0 2px #bfdbfe; }
+  .skala input:checked + span .emo { transform:scale(1.25); filter:none; }
+  .skala .emo { filter:grayscale(1); opacity:.9; transition:transform .15s, filter .15s; }
+  .skala input:focus-visible + span, .pil input:focus-visible + span, .nps input:focus-visible + span { outline:2px solid #2563eb; outline-offset:2px; }
+  .pil input:checked + span { border-color:#1e40af; background:#1e40af; color:#fff; }
+  .nps input:checked + span { background:#1e40af; color:#fff; border-color:#1e40af; }
+  .soal.belum { border-color:#f87171 !important; background:#fef2f2; }
+  .langkah { display:none; }
+  .langkah.aktif { display:block; animation:muncul .25s ease; }
+  @keyframes muncul { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
+</style>
+</head>
+<body class="antialiased text-slate-800 min-h-screen pb-16">
+
+<header class="bg-gradient-to-br from-malika-900 via-malika-800 to-malika-600 text-white pt-10 pb-24 px-4 text-center">
+  <img src="https://iili.io/FsLlXA7.png" alt="Logo Malika Boarding School" class="w-20 h-20 object-contain mx-auto mb-4 bg-white rounded-full shadow-lg p-2">
+  <p class="inline-block text-xs font-semibold tracking-wide uppercase bg-white/15 rounded-full px-3 py-1 mb-3" id="labelSemester">Semester 1</p>
+  <h1 class="text-3xl md:text-4xl font-bold mb-1">Kuesioner Evaluasi Semester 1</h1>
+  <p class="text-malika-100">Malika Islamic Boarding School</p>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 -mt-16">
+  <div id="bannerUji" class="hidden mb-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-sm px-4 py-3">
+    <i class="fas fa-flask mr-1"></i> <b>Mode uji coba:</b> URL Google Apps Script belum diisi di <code>config.js</code>, jadi jawaban belum tersimpan.
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+
+    <!-- Tutup -->
+    <div id="ditutup" class="hidden p-10 text-center">
+      <i class="fas fa-lock text-4xl text-slate-400 mb-4"></i>
+      <h2 class="text-xl font-semibold mb-2">Pengisian kuesioner sudah ditutup</h2>
+      <p class="text-slate-600">Jazakumullah khairan atas partisipasi Ayah Bunda.</p>
+    </div>
+
+    <div id="isiForm">
+      <!-- Progres -->
+      <div class="px-6 md:px-8 pt-6">
+        <div class="flex justify-between text-xs font-medium text-slate-500 mb-2">
+          <span id="judulLangkah">Data Wali & Santri</span>
+          <span id="nomorLangkah">Langkah 1 dari 4</span>
+        </div>
+        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="barProgres" class="h-full bg-malika-600 rounded-full transition-all duration-300" style="width:25%"></div>
+        </div>
+      </div>
+
+      <form id="formEvaluasi" novalidate class="p-6 md:p-8">
+
+        <!-- LANGKAH 1 -->
+        <section class="langkah aktif" data-judul="Data Wali & Santri">
+          <div class="bg-malika-50 border border-malika-100 rounded-xl p-5 mb-6">
+            <h2 class="font-semibold text-malika-900 mb-1">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Ayah Bunda yang dirahmati Allah, alhamdulillah Semester 1 telah kita lalui bersama.
+              Mohon kesediaan Ayah Bunda meluangkan waktu sekitar <b>5 menit</b> untuk memberi penilaian dan masukan.
+              Jawaban yang sudah diisi tersimpan otomatis di perangkat ini, jadi aman bila halaman tertutup.
+              Semua data dijaga kerahasiaannya.
+            </p>
+          </div>
+
+          <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-5">
+            <i class="fas fa-user-circle text-malika-600 mr-2"></i> Data Wali & Santri
+          </h3>
+          <div class="grid gap-5 md:grid-cols-2">
+            <div class="md:col-span-2 soal rounded-lg border border-transparent">
+              <label for="namaWali" class="block text-sm font-medium mb-1">Nama lengkap wali <span class="text-red-500">*</span></label>
+              <input id="namaWali" name="namaWali" required autocomplete="name" placeholder="Contoh: Budi Santoso"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none">
+            </div>
+            <div class="soal rounded-lg border border-transparent">
+              <span class="block text-sm font-medium mb-1">Hubungan dengan santri <span class="text-red-500">*</span></span>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="pil cursor-pointer"><input type="radio" name="hubungan" value="Ayah" required class="sr-only"><span class="block text-center text-sm border border-slate-300 rounded-lg py-2.5">Ayah</span></label>
+                <label class="pil cursor-pointer"><input type="radio" name="hubungan" value="Ibu" class="sr-only"><span class="block text-center text-sm border border-slate-300 rounded-lg py-2.5">Ibu</span></label>
+                <label class="pil cursor-pointer"><input type="radio" name="hubungan" value="Wali lain" class="sr-only"><span class="block text-center text-sm border border-slate-300 rounded-lg py-2.5">Wali lain</span></label>
+              </div>
+            </div>
+            <div>
+              <label for="noWa" class="block text-sm font-medium mb-1">No. WhatsApp <span class="text-slate-400 font-normal">(opsional)</span></label>
+              <input id="noWa" name="noWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none">
+            </div>
+            <div class="soal rounded-lg border border-transparent">
+              <label for="kelasSantri" class="block text-sm font-medium mb-1">Kelas santri <span class="text-red-500">*</span></label>
+              <select id="kelasSantri" name="kelasSantri" required
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none bg-white">
+                <option value="" disabled selected>— Pilih kelas —</option>
+              </select>
+            </div>
+            <div class="soal rounded-lg border border-transparent">
+              <label for="namaSantri" class="block text-sm font-medium mb-1">Nama santri <span class="text-red-500">*</span></label>
+              <select id="namaSantri" name="namaSantri" required disabled
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none bg-slate-100 disabled:cursor-not-allowed">
+                <option value="" disabled selected>Pilih kelas terlebih dahulu</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- LANGKAH 2 & 3 diisi oleh skrip dari pertanyaan.js -->
+        <section class="langkah" data-judul="Akademik & Keagamaan" id="langkah2"></section>
+        <section class="langkah" data-judul="Asrama & Layanan" id="langkah3"></section>
+
+        <!-- LANGKAH 4 -->
+        <section class="langkah" data-judul="Kepuasan & Saran">
+          <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-5">
+            <i class="fas fa-star text-malika-600 mr-2"></i> Kepuasan Umum
+          </h3>
+          <div class="soal rounded-xl border border-slate-200 p-4 mb-5">
+            <p class="font-medium mb-3">Secara umum, seberapa puas Ayah Bunda dengan layanan MBS selama Semester 1? <span class="text-red-500">*</span></p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="kepuasanUmum"></div>
+          </div>
+          <div class="soal rounded-xl border border-slate-200 p-4 mb-8">
+            <p class="font-medium mb-1">Seberapa besar kemungkinan Ayah Bunda merekomendasikan MBS kepada kerabat atau teman? <span class="text-red-500">*</span></p>
+            <p class="text-xs text-slate-500 mb-3">0 = sama sekali tidak, 10 = pasti merekomendasikan</p>
+            <div class="grid grid-cols-6 sm:grid-cols-11 gap-1.5" id="skorRekomendasi"></div>
+          </div>
+
+          <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-5">
+            <i class="fas fa-pen-to-square text-malika-600 mr-2"></i> Cerita & Masukan
+          </h3>
+          <div class="space-y-5">
+            <div class="soal rounded-lg border border-transparent">
+              <label for="hal_terbaik" class="block text-sm font-medium mb-1">Hal terbaik yang Ayah Bunda rasakan dari MBS selama Semester 1 <span class="text-red-500">*</span></label>
+              <textarea id="hal_terbaik" name="hal_terbaik" rows="3" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none"></textarea>
+            </div>
+            <div class="soal rounded-lg border border-transparent">
+              <label for="kendala" class="block text-sm font-medium mb-1">Tantangan atau kendala yang masih dirasakan putra/putri <span class="text-red-500">*</span></label>
+              <textarea id="kendala" name="kendala" rows="3" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none"></textarea>
+            </div>
+            <div>
+              <span class="block text-sm font-medium mb-2">Program yang paling perlu ditingkatkan di Semester 2 <span class="text-slate-400 font-normal">(boleh pilih lebih dari satu)</span></span>
+              <div class="flex flex-wrap gap-2" id="prioritas"></div>
+            </div>
+            <div>
+              <label for="harapan" class="block text-sm font-medium mb-1">Harapan Ayah Bunda untuk Semester 2 <span class="text-slate-400 font-normal">(opsional)</span></label>
+              <textarea id="harapan" name="harapan" rows="3" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none"></textarea>
+            </div>
+            <div class="soal rounded-lg border border-transparent">
+              <label for="saran" class="block text-sm font-medium mb-1">Saran dan masukan untuk Malika Islamic Boarding School <span class="text-red-500">*</span></label>
+              <textarea id="saran" name="saran" rows="4" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none"></textarea>
+            </div>
+            <label class="flex items-start gap-3 bg-slate-50 rounded-lg p-4 cursor-pointer">
+              <input type="checkbox" name="bersedia" value="Ya" class="mt-1 w-4 h-4 accent-malika-700">
+              <span class="text-sm text-slate-700">Saya bersedia dihubungi pihak sekolah untuk menindaklanjuti masukan ini.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Navigasi -->
+        <p id="pesanGalat" class="hidden mt-6 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2" role="alert"></p>
+        <div class="flex gap-3 mt-8 pt-6 border-t">
+          <button type="button" id="btnKembali" class="hidden px-5 py-3 rounded-xl border border-slate-300 font-medium text-slate-700 hover:bg-slate-50">
+            <i class="fas fa-arrow-left mr-1"></i> Kembali
+          </button>
+          <button type="button" id="btnLanjut" class="flex-1 px-5 py-3 rounded-xl bg-malika-800 hover:bg-malika-900 text-white font-semibold shadow">
+            Lanjut <i class="fas fa-arrow-right ml-1"></i>
+          </button>
+          <button type="submit" id="btnKirim" class="hidden flex-1 px-5 py-3 rounded-xl bg-malika-800 hover:bg-malika-900 text-white font-semibold shadow disabled:opacity-70">
+            <span id="teksKirim">Kirim Evaluasi</span> <i id="ikonKirim" class="fas fa-paper-plane ml-1"></i>
+          </button>
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-4"><i class="fas fa-floppy-disk mr-1"></i><span id="statusDraf">Jawaban tersimpan otomatis di perangkat ini.</span></p>
+      </form>
+    </div>
+  </div>
+  <p class="text-center text-slate-500 text-sm mt-6">Jazakumullah khairan atas partisipasi Ayah Bunda.</p>
+  <p class="text-center mt-2" id="bantuanWa"></p>
+</main>
+
+<!-- Modal sukses -->
+<div id="modalSukses" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-8 text-center">
+    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl"><i class="fas fa-check"></i></div>
+    <h3 class="text-2xl font-bold mb-2">Alhamdulillah!</h3>
+    <p class="text-slate-600 mb-2">Evaluasi untuk <b id="namaTerkirim"></b> berhasil dikirim.</p>
+    <p class="text-slate-500 text-sm mb-6">Terima kasih atas masukan yang berharga untuk kemajuan Malika Boarding School.</p>
+    <button type="button" onclick="location.reload()" class="w-full py-3 rounded-xl bg-malika-800 text-white font-semibold">Selesai</button>
+    <button type="button" id="btnIsiLagi" class="w-full py-2 mt-2 text-sm text-malika-700">Isi untuk santri lain</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="santri.js"></script>
+<script src="pertanyaan.js"></script>
+<script>
+(() => {
+  const K = window.KONFIG, SANTRI = window.DATA_SANTRI, SKALA = window.SKALA, BAGIAN = window.BAGIAN_SKALA;
+  const KUNCI_DRAF = 'mbs-evaluasi-smt1-draf-' + K.TAHUN_AJARAN;
+  const KUNCI_TERKIRIM = 'mbs-evaluasi-smt1-terkirim-' + K.TAHUN_AJARAN;
+  const PRIORITAS = ['Akademik', 'Tahfidz & tahsin', 'Ibadah', 'Adab & akhlak', 'Bahasa', 'Pengasuhan asrama', 'Makanan', 'Kebersihan', 'Kesehatan', 'Keamanan', 'Ekstrakurikuler', 'Komunikasi', 'Administrasi'];
+  const $ = id => document.getElementById(id);
+  const form = $('formEvaluasi');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  $('labelSemester').textContent = K.SEMESTER + ' · TA ' + K.TAHUN_AJARAN;
+  if (!K.SCRIPT_URL) $('bannerUji').classList.remove('hidden');
+  if (!K.DIBUKA) { $('isiForm').classList.add('hidden'); $('ditutup').classList.remove('hidden'); return; }
+  if (K.WA_ADMIN) $('bantuanWa').innerHTML = `<a class="text-sm text-green-700 font-medium" target="_blank" rel="noopener" href="https://wa.me/${esc(K.WA_ADMIN)}"><i class="fab fa-whatsapp"></i> Butuh bantuan? Hubungi admin</a>`;
+
+  // ---------- Render ----------
+  const kelasSel = $('kelasSantri'), santriSel = $('namaSantri');
+  Object.keys(SANTRI).forEach(k => kelasSel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">${esc(k)}</option>`));
+
+  function isiSantri(pilih) {
+    const daftar = (SANTRI[kelasSel.value] || []).slice().sort((a, b) => a.localeCompare(b, 'id'));
+    santriSel.innerHTML = '<option value="" disabled selected>— Pilih nama santri —</option>' +
+      daftar.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    santriSel.disabled = !daftar.length;
+    santriSel.classList.toggle('bg-slate-100', !daftar.length);
+    santriSel.classList.toggle('bg-white', !!daftar.length);
+    if (pilih) santriSel.value = pilih;
+  }
+  kelasSel.addEventListener('change', () => isiSantri());
+
+  let no = 0;
+  const htmlBagian = b => `
+    <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-2">
+      <i class="fas ${b.ikon} text-malika-600 mr-2"></i> ${esc(b.judul)}
+    </h3>
+    <p class="text-sm text-slate-500 mb-5">Pilih penilaian yang paling sesuai dengan yang Ayah Bunda rasakan.</p>
+    <div class="space-y-4 mb-8">${b.pertanyaan.map(p => `
+      <fieldset class="soal rounded-xl border border-slate-200 p-4" data-soal="${p.id}">
+        <legend class="sr-only">${esc(p.teks)}</legend>
+        <p class="font-medium mb-3" aria-hidden="true">${++no}. ${esc(p.teks)} <span class="text-red-500">*</span></p>
+        <div class="grid grid-cols-4 gap-2">${SKALA.map(s => `
+          <label class="skala cursor-pointer">
+            <input type="radio" name="${p.id}" value="${s.nilai}" class="sr-only">
+            <span class="flex flex-col items-center gap-1 border border-slate-200 rounded-lg py-2.5 px-1 text-center hover:bg-slate-50 transition">
+              <span class="emo text-2xl">${s.emoji}</span>
+              <span class="text-[11px] sm:text-xs font-medium leading-tight">${esc(s.label)}</span>
+            </span>
+          </label>`).join('')}
+        </div>
+      </fieldset>`).join('')}
+    </div>`;
+  $('langkah2').innerHTML = htmlBagian(BAGIAN[0]);
+  $('langkah3').innerHTML = BAGIAN.slice(1).map(htmlBagian).join('');
+
+  $('kepuasanUmum').innerHTML = SKALA.slice().reverse().map(s => `
+    <label class="skala cursor-pointer"><input type="radio" name="kepuasan_umum" value="${esc(s.label)}" class="sr-only">
+      <span class="flex flex-col items-center gap-1 border border-slate-200 rounded-lg py-3 text-center"><span class="emo text-2xl">${s.emoji}</span><span class="text-sm font-medium">${esc(s.label)}</span></span>
+    </label>`).join('');
+  $('skorRekomendasi').innerHTML = Array.from({ length: 11 }, (_, i) => `
+    <label class="nps cursor-pointer"><input type="radio" name="rekomendasi" value="${i}" class="sr-only">
+      <span class="block text-center border border-slate-300 rounded-lg py-2 text-sm font-semibold ${i <= 6 ? 'text-red-600' : i <= 8 ? 'text-amber-600' : 'text-green-700'}">${i}</span>
+    </label>`).join('');
+  $('prioritas').innerHTML = PRIORITAS.map(p => `
+    <label class="pil cursor-pointer"><input type="checkbox" name="prioritas" value="${esc(p)}" class="sr-only">
+      <span class="inline-block text-sm border border-slate-300 rounded-full px-3 py-1.5">${esc(p)}</span>
+    </label>`).join('');
+
+  // ---------- Langkah ----------
+  const langkah = [...document.querySelectorAll('.langkah')];
+  let aktif = 0;
+  function tampil(i) {
+    aktif = i;
+    langkah.forEach((el, j) => el.classList.toggle('aktif', j === i));
+    $('judulLangkah').textContent = langkah[i].dataset.judul;
+    $('nomorLangkah').textContent = `Langkah ${i + 1} dari ${langkah.length}`;
+    $('barProgres').style.width = ((i + 1) / langkah.length * 100) + '%';
+    $('btnKembali').classList.toggle('hidden', i === 0);
+    $('btnLanjut').classList.toggle('hidden', i === langkah.length - 1);
+    $('btnKirim').classList.toggle('hidden', i !== langkah.length - 1);
+    $('pesanGalat').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function periksa(i) {
+    const sec = langkah[i];
+    const belum = [];
+    sec.querySelectorAll('.soal').forEach(box => {
+      const wajib = box.querySelector('[required]') || box.querySelector('input[type=radio]');
+      if (!wajib) return;
+      let ok;
+      if (wajib.type === 'radio') ok = !!form.querySelector(`input[name="${wajib.name}"]:checked`);
+      else ok = wajib.value.trim() !== '' && !wajib.disabled;
+      box.classList.toggle('belum', !ok);
+      if (!ok) belum.push(box);
+    });
+    if (belum.length) {
+      $('pesanGalat').textContent = `Masih ada ${belum.length} isian wajib yang belum diisi (ditandai merah).`;
+      $('pesanGalat').classList.remove('hidden');
+      belum[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    return true;
+  }
+  form.addEventListener('change', e => {
+    const box = e.target.closest('.soal');
+    if (box && box.classList.contains('belum')) box.classList.remove('belum');
+  });
+
+  $('btnLanjut').addEventListener('click', () => {
+    if (!periksa(aktif)) return;
+    if (aktif === 0) {
+      const sudah = JSON.parse(localStorage.getItem(KUNCI_TERKIRIM) || '[]');
+      if (sudah.includes(santriSel.value) &&
+          !confirm(`Evaluasi untuk ${santriSel.value} sudah pernah dikirim dari perangkat ini. Tetap isi lagi?`)) return;
+    }
+    tampil(aktif + 1);
+  });
+  $('btnKembali').addEventListener('click', () => tampil(aktif - 1));
+
+  // ---------- Draf otomatis ----------
+  function simpanDraf() {
+    const d = {};
+    new FormData(form).forEach((v, k) => { (d[k] = d[k] || []).push(v); });
+    localStorage.setItem(KUNCI_DRAF, JSON.stringify(d));
+    $('statusDraf').textContent = 'Tersimpan otomatis ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  }
+  function muatDraf() {
+    let d; try { d = JSON.parse(localStorage.getItem(KUNCI_DRAF)); } catch { return; }
+    if (!d) return;
+    if (d.kelasSantri) { kelasSel.value = d.kelasSantri[0]; isiSantri(d.namaSantri && d.namaSantri[0]); }
+    Object.entries(d).forEach(([k, vals]) => {
+      if (k === 'kelasSantri' || k === 'namaSantri') return;
+      form.querySelectorAll(`[name="${k}"]`).forEach(el => {
+        if (el.type === 'radio' || el.type === 'checkbox') el.checked = vals.includes(el.value);
+        else el.value = vals[0];
+      });
+    });
+  }
+  muatDraf();
+  let t; form.addEventListener('input', () => { clearTimeout(t); t = setTimeout(simpanDraf, 400); });
+  form.addEventListener('change', simpanDraf);
+
+  // ---------- Kirim ----------
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    for (let i = 0; i < langkah.length; i++) if (!periksa(i)) { tampil(i); periksa(i); return; }
+
+    const fd = new FormData(form);
+    const nilai = BAGIAN.flatMap(b => b.pertanyaan.map(p => Number(fd.get(p.id))));
+    const rata = nilai.reduce((a, b) => a + b, 0) / nilai.length;
+
+    // Urutan kolom di Google Sheets: [kunci, judul kolom]
+    const kolom = [
+      ['semester', 'Semester'], ['tahun_ajaran', 'Tahun Ajaran'],
+      ['namaWali', 'Nama Wali'], ['hubungan', 'Hubungan'], ['noWa', 'No. WhatsApp'],
+      ['kelasSantri', 'Kelas'], ['namaSantri', 'Nama Santri'],
+      ...BAGIAN.flatMap(b => b.pertanyaan.map(p => [p.id, `${p.id.toUpperCase()} ${p.teks}`])),
+      ['rata_rata', 'Rata-rata Skala'], ['kepuasan_umum', 'Kepuasan Umum'], ['rekomendasi', 'Skor Rekomendasi (0-10)'],
+      ['hal_terbaik', 'Hal Terbaik'], ['kendala', 'Kendala'], ['prioritas', 'Prioritas Ditingkatkan'],
+      ['harapan', 'Harapan Semester 2'], ['saran', 'Saran'], ['bersedia', 'Bersedia Dihubungi']
+    ];
+    const data = new URLSearchParams();
+    const ambil = {
+      semester: K.SEMESTER, tahun_ajaran: K.TAHUN_AJARAN, rata_rata: rata.toFixed(2),
+      prioritas: fd.getAll('prioritas').join(', '), bersedia: fd.get('bersedia') ? 'Ya' : 'Tidak'
+    };
+    kolom.forEach(([k]) => data.append(k, k in ambil ? ambil[k] : (fd.get(k) || '').toString().trim()));
+    data.append('_kolom', JSON.stringify(kolom));
+
+    const btn = $('btnKirim');
+    btn.disabled = true; $('teksKirim').textContent = 'Mengirim...';
+    $('ikonKirim').className = 'fas fa-circle-notch fa-spin ml-1';
+    try {
+      if (K.SCRIPT_URL) {
+        await fetch(K.SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: data });
+      } else {
+        console.info('[Mode uji coba] Data yang akan dikirim:', Object.fromEntries(data));
+        await new Promise(r => setTimeout(r, 800));
+      }
+      const sudah = JSON.parse(localStorage.getItem(KUNCI_TERKIRIM) || '[]');
+      sudah.push(fd.get('namaSantri'));
+      localStorage.setItem(KUNCI_TERKIRIM, JSON.stringify(sudah));
+      localStorage.removeItem(KUNCI_DRAF);
+      $('namaTerkirim').textContent = fd.get('namaSantri');
+      $('modalSukses').classList.remove('hidden');
+    } catch (err) {
+      console.error(err);
+      $('pesanGalat').textContent = 'Gagal mengirim. Periksa koneksi internet lalu tekan Kirim lagi — jawaban Ayah Bunda tetap tersimpan.';
+      $('pesanGalat').classList.remove('hidden');
+    } finally {
+      btn.disabled = false; $('teksKirim').textContent = 'Kirim Evaluasi';
+      $('ikonKirim').className = 'fas fa-paper-plane ml-1';
+    }
+  });
+
+  // Isi untuk santri lain: data wali tetap, jawaban dikosongkan
+  $('btnIsiLagi').addEventListener('click', () => {
+    const wali = $('namaWali').value, hub = form.querySelector('input[name=hubungan]:checked'), wa = $('noWa').value;
+    form.reset();
+    $('namaWali').value = wali; $('noWa').value = wa; if (hub) hub.checked = true;
+    isiSantri();
+    kelasSel.value = ''; santriSel.disabled = true;
+    $('modalSukses').classList.add('hidden');
+    simpanDraf();
+    tampil(0);
+  });
+
+  tampil(0);
+})();
+</script>
+</body>
+</html>
