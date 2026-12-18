@@ -17,7 +17,7 @@ window.BAGIAN_SKALA = [
     ikon: 'fa-book-quran',
     pertanyaan: [
       { id: 'q17', teks: 'Ananda menunjukkan peningkatan nilai, kemandirian belajar, atau kepercayaan diri dalam akademik.' },
-      { id: 'q2', teks: 'Perkembangan hafalan dan bacaan Al-Qur’an (tahfidz & tahsin).' },
+      { id: 'q2', teks: 'Hafalan dan bacaan Al-Qur’an (tahfidz & tahsin) Ananda mengalami perkembangan.' },
       { id: 'q18', teks: 'Program pembinaan ibadah harian (shalat berjamaah, shalat tahajud, dzikir, puasa sunnah) membentuk kebiasaan baik pada Ananda.' }
     ]
   },
@@ -25,8 +25,8 @@ window.BAGIAN_SKALA = [
     judul: 'Pengasuhan & Asrama',
     ikon: 'fa-bed',
     pertanyaan: [
-      { id: 'q7', teks: 'Pengawasan dan pendampingan musyrif/musyrifah.' },
-      { id: 'q10', teks: 'Kebersihan asrama, kamar mandi, dan lingkungan.' },
+      { id: 'q7', teks: 'Musyrif/musyrifah melakukan pengawasan dan pendampingan dengan baik.' },
+      { id: 'q10', teks: 'Kebersihan asrama, kamar mandi, dan lingkungan terjaga dengan baik.' },
       { id: 'q19', teks: 'Layanan makan, air bersih, serta penanganan kesehatan/UKS di asrama memadai.' }
     ]
   },
