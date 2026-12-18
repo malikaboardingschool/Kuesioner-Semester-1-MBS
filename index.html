@@ -22,9 +22,8 @@
   .skala input:checked + span { border-color:#1e40af; background:#eff6ff; color:#1e3a8a; box-shadow:0 0 0 2px #bfdbfe; }
   .skala input:checked + span .emo { transform:scale(1.25); filter:none; }
   .skala .emo { filter:grayscale(1); opacity:.9; transition:transform .15s, filter .15s; }
-  .skala input:focus-visible + span, .pil input:focus-visible + span, .nps input:focus-visible + span { outline:2px solid #2563eb; outline-offset:2px; }
+  .skala input:focus-visible + span, .pil input:focus-visible + span { outline:2px solid #2563eb; outline-offset:2px; }
   .pil input:checked + span { border-color:#1e40af; background:#1e40af; color:#fff; }
-  .nps input:checked + span { background:#1e40af; color:#fff; border-color:#1e40af; }
   .soal.belum { border-color:#f87171 !important; background:#fef2f2; }
   .langkah { display:none; }
   .langkah.aktif { display:block; animation:muncul .25s ease; }
@@ -133,14 +132,9 @@
           <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-5">
             <i class="fas fa-star text-malika-600 mr-2"></i> Kepuasan Umum
           </h3>
-          <div class="soal rounded-xl border border-slate-200 p-4 mb-5">
+          <div class="soal rounded-xl border border-slate-200 p-4 mb-8">
             <p class="font-medium mb-3">Secara umum, seberapa puas Ayah Bunda dengan layanan MBS selama Semester 1? <span class="text-red-500">*</span></p>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="kepuasanUmum"></div>
-          </div>
-          <div class="soal rounded-xl border border-slate-200 p-4 mb-8">
-            <p class="font-medium mb-1">Seberapa besar kemungkinan Ayah Bunda merekomendasikan MBS kepada kerabat atau teman? <span class="text-red-500">*</span></p>
-            <p class="text-xs text-slate-500 mb-3">0 = sama sekali tidak, 10 = pasti merekomendasikan</p>
-            <div class="grid grid-cols-6 sm:grid-cols-11 gap-1.5" id="skorRekomendasi"></div>
           </div>
 
           <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-5">
@@ -203,9 +197,9 @@
   </div>
 </div>
 
-<script src="config.js?v=202612180809"></script>
-<script src="santri.js?v=202612180809"></script>
-<script src="pertanyaan.js?v=202612180809"></script>
+<script src="config.js?v=202612180813"></script>
+<script src="santri.js?v=202612180813"></script>
+<script src="pertanyaan.js?v=202612180813"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI, SKALA = window.SKALA, BAGIAN = window.BAGIAN_SKALA;
@@ -282,10 +276,6 @@
   $('kepuasanUmum').innerHTML = KEPUASAN.map(s => `
     <label class="skala cursor-pointer"><input type="radio" name="kepuasan_umum" value="${esc(s.label)}" class="sr-only">
       <span class="flex flex-col items-center gap-1 border border-slate-200 rounded-lg py-3 text-center"><span class="emo text-2xl">${s.emoji}</span><span class="text-sm font-medium">${esc(s.label)}</span></span>
-    </label>`).join('');
-  $('skorRekomendasi').innerHTML = Array.from({ length: 11 }, (_, i) => `
-    <label class="nps cursor-pointer"><input type="radio" name="rekomendasi" value="${i}" class="sr-only">
-      <span class="block text-center border border-slate-300 rounded-lg py-2 text-sm font-semibold ${i <= 6 ? 'text-red-600' : i <= 8 ? 'text-amber-600' : 'text-green-700'}">${i}</span>
     </label>`).join('');
   $('prioritas').innerHTML = PRIORITAS.map(p => `
     <label class="pil cursor-pointer"><input type="checkbox" name="prioritas" value="${esc(p)}" class="sr-only">
@@ -382,7 +372,7 @@
       ['namaWali', 'Nama Wali'], ['hubungan', 'Hubungan'], ['noWa', 'No. WhatsApp'],
       ['kelasSantri', 'Kelas'], ['namaSantri', 'Nama Santri'],
       ...BAGIAN.flatMap(b => b.pertanyaan.map(p => [p.id, `${p.id.toUpperCase()} ${p.teks}`])),
-      ['rata_rata', 'Rata-rata Skala'], ['kepuasan_umum', 'Kepuasan Umum'], ['rekomendasi', 'Skor Rekomendasi (0-10)'],
+      ['rata_rata', 'Rata-rata Skala'], ['kepuasan_umum', 'Kepuasan Umum'],
       ['hal_terbaik', 'Hal Terbaik'], ['kendala', 'Kendala'], ['prioritas', 'Prioritas Ditingkatkan'],
       ['saran', 'Saran'], ['bersedia', 'Bersedia Dihubungi']
     ];

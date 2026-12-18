@@ -34,7 +34,7 @@
   </form>
 
   <div id="isi" class="hidden space-y-6">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kartu"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="kartu"></div>
 
     <div class="grid md:grid-cols-2 gap-6">
       <section class="bg-white rounded-2xl shadow-sm p-5">
@@ -73,9 +73,9 @@
   </div>
 </main>
 
-<script src="config.js?v=202612180809"></script>
-<script src="santri.js?v=202612180809"></script>
-<script src="pertanyaan.js?v=202612180809"></script>
+<script src="config.js?v=202612180813"></script>
+<script src="santri.js?v=202612180813"></script>
+<script src="pertanyaan.js?v=202612180813"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI;
@@ -111,15 +111,12 @@
     const nilai = (r, n) => r[kol(n)];
     const totalSantri = Object.values(SANTRI).reduce((a, l) => a + l.length, 0);
     const unik = new Set(B.map(r => nilai(r, 'Kelas') + '|' + nilai(r, 'Nama Santri')));
-    const nps = B.map(r => Number(nilai(r, 'Skor Rekomendasi (0-10)'))).filter(n => !isNaN(n));
-    const skorNps = nps.length ? Math.round((nps.filter(n => n >= 9).length - nps.filter(n => n <= 6).length) / nps.length * 100) : 0;
     const puas = B.filter(r => /Puas/.test(nilai(r, 'Kepuasan Umum')) && !/Tidak|Kurang/.test(nilai(r, 'Kepuasan Umum'))).length;
 
     const kartu = [
       ['Jawaban masuk', data.total, `${unik.size} dari ${totalSantri} santri (${Math.round(unik.size / totalSantri * 100)}%)`, 'fa-inbox'],
       ['Rata-rata skala', rata(B.map(r => Number(nilai(r, 'Rata-rata Skala')))).toFixed(2), 'dari 4,00', 'fa-star'],
-      ['Puas / sangat puas', B.length ? Math.round(puas / B.length * 100) + '%' : '–', 'kepuasan umum', 'fa-face-smile'],
-      ['Skor rekomendasi (NPS)', nps.length ? skorNps : '–', '−100 s.d. +100', 'fa-bullhorn']
+      ['Puas / sangat puas', B.length ? Math.round(puas / B.length * 100) + '%' : '–', 'kepuasan umum', 'fa-face-smile']
     ];
     $('kartu').innerHTML = kartu.map(([a, b, c, i]) => `
       <div class="bg-white rounded-2xl shadow-sm p-4">

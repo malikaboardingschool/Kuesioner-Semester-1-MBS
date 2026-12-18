@@ -14,11 +14,11 @@ Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban mas
 ## Fitur
 - 4 langkah dengan bilah progres, nyaman diisi dari HP.
 - 8 pertanyaan skala (akademik, tahfidz, ibadah, musyrif, kebersihan, makan/air/kesehatan, informasi kepesantrenan, sinergi sekolah–kepesantrenan).
-- Kepuasan umum + skor rekomendasi 0–10 (NPS) + prioritas program Semester 2.
+- Kepuasan umum + prioritas program yang perlu ditingkatkan.
 - Jawaban tersimpan otomatis di perangkat (aman bila halaman tertutup).
 - Peringatan bila santri yang sama sudah pernah diisi dari perangkat itu; tombol "Isi untuk santri lain" untuk wali dengan lebih dari satu anak.
 - Kolom Google Sheets dibuat otomatis mengikuti pertanyaan.
-- Halaman rekap: partisipasi per kelas, rata-rata per aspek, NPS, prioritas, masukan tertulis, dan **daftar santri yang walinya belum mengisi**.
+- Halaman rekap: partisipasi per kelas, rata-rata per aspek, prioritas, masukan tertulis, dan **daftar santri yang walinya belum mengisi**.
 
 ## 1. Sambungkan ke Google Sheets (sekali saja)
 1. Buat Google Sheets baru, misalnya *Evaluasi Wali Santri Semester 1 2026/2027*.
