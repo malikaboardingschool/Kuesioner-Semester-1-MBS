@@ -13,7 +13,7 @@ Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban mas
 
 ## Fitur
 - 4 langkah dengan bilah progres, nyaman diisi dari HP.
-- 16 pertanyaan skala (akademik, tahfidz, ibadah, adab, bahasa, asrama, adaptasi, makanan, kebersihan, kesehatan, keamanan, ekskul, komunikasi, rapor, administrasi).
+- 8 pertanyaan skala (akademik, tahfidz, ibadah, musyrif, kebersihan, makan/air/kesehatan, informasi kepesantrenan, sinergi sekolah–kepesantrenan).
 - Kepuasan umum + skor rekomendasi 0–10 (NPS) + prioritas program Semester 2.
 - Jawaban tersimpan otomatis di perangkat (aman bila halaman tertutup).
 - Peringatan bila santri yang sama sudah pernah diisi dari perangkat itu; tombol "Isi untuk santri lain" untuk wali dengan lebih dari satu anak.

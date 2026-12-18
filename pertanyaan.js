@@ -2,6 +2,7 @@
 //  DAFTAR PERTANYAAN SKALA (1–4)
 //  Boleh ditambah/diubah. Kolom di Google Sheets ikut menyesuaikan otomatis.
 //  "id" jangan diubah setelah kuesioner mulai diisi, agar data tetap satu kolom.
+//  Untuk pertanyaan baru, pakai id yang belum pernah dipakai (berikutnya: q22).
 // =====================================================================
 window.SKALA = [
   { nilai: 1, label: 'Tidak Puas', emoji: '😞' },
@@ -15,12 +16,9 @@ window.BAGIAN_SKALA = [
     judul: 'Akademik & Keagamaan',
     ikon: 'fa-book-quran',
     pertanyaan: [
-      { id: 'q1', teks: 'Perkembangan akademik putra/putri selama Semester 1 (nilai, pemahaman pelajaran).' },
+      { id: 'q17', teks: 'Ananda menunjukkan peningkatan nilai, kemandirian belajar, atau kepercayaan diri dalam akademik.' },
       { id: 'q2', teks: 'Perkembangan hafalan dan bacaan Al-Qur’an (tahfidz & tahsin).' },
-      { id: 'q3', teks: 'Pembiasaan ibadah harian (shalat berjamaah, dzikir, puasa sunnah).' },
-      { id: 'q4', teks: 'Dampak pembinaan adab dan akhlak yang Ayah Bunda rasakan.' },
-      { id: 'q5', teks: 'Kualitas pengajaran guru di kelas.' },
-      { id: 'q6', teks: 'Program bahasa (Arab & Inggris).' }
+      { id: 'q18', teks: 'Program pembinaan ibadah harian (shalat berjamaah, shalat tahajud, dzikir, puasa sunnah) membentuk kebiasaan baik pada Ananda.' }
     ]
   },
   {
@@ -28,21 +26,16 @@ window.BAGIAN_SKALA = [
     ikon: 'fa-bed',
     pertanyaan: [
       { id: 'q7', teks: 'Pengawasan dan pendampingan musyrif/musyrifah.' },
-      { id: 'q8', teks: 'Proses adaptasi putra/putri di lingkungan pesantren selama Semester 1.' },
-      { id: 'q9', teks: 'Kualitas dan variasi makanan.' },
       { id: 'q10', teks: 'Kebersihan asrama, kamar mandi, dan lingkungan.' },
-      { id: 'q11', teks: 'Penanganan kesehatan santri.' },
-      { id: 'q12', teks: 'Rasa aman dan nyaman santri (termasuk bebas dari perundungan).' },
-      { id: 'q13', teks: 'Kegiatan ekstrakurikuler dan pengembangan diri.' }
+      { id: 'q19', teks: 'Layanan makan, air bersih, serta penanganan kesehatan/UKS di asrama memadai.' }
     ]
   },
   {
-    judul: 'Komunikasi & Layanan',
+    judul: 'Komunikasi & Sinergi',
     ikon: 'fa-comments',
     pertanyaan: [
-      { id: 'q14', teks: 'Respon guru/wali kamar terhadap komunikasi online dari orang tua.' },
-      { id: 'q15', teks: 'Kejelasan dan ketepatan waktu informasi perkembangan santri (laporan/rapor).' },
-      { id: 'q16', teks: 'Pelayanan administrasi (keuangan, perizinan, kunjungan/penjengukan).' }
+      { id: 'q20', teks: 'Informasi kepesantrenan disampaikan dengan jelas.' },
+      { id: 'q21', teks: 'Secara keseluruhan, saya puas dengan sinergi antara sekolah dan kepesantrenan dalam membimbing Ananda.' }
     ]
   }
 ];

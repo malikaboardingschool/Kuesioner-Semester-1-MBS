@@ -74,7 +74,7 @@
             <h2 class="font-semibold text-malika-900 mb-1">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
             <p class="text-slate-600 text-sm leading-relaxed">
               Ayah Bunda yang dirahmati Allah, alhamdulillah Semester 1 telah kita lalui bersama.
-              Mohon kesediaan Ayah Bunda meluangkan waktu sekitar <b>5 menit</b> untuk memberi penilaian dan masukan.
+              Mohon kesediaan Ayah Bunda meluangkan waktu sekitar <b>3 menit</b> untuk memberi penilaian dan masukan.
               Jawaban yang sudah diisi tersimpan otomatis di perangkat ini, jadi aman bila halaman tertutup.
               Semua data dijaga kerahasiaannya.
             </p>
@@ -159,17 +159,13 @@
               <span class="block text-sm font-medium mb-2">Program yang paling perlu ditingkatkan di Semester 2 <span class="text-slate-400 font-normal">(boleh pilih lebih dari satu)</span></span>
               <div class="flex flex-wrap gap-2" id="prioritas"></div>
             </div>
-            <div>
-              <label for="harapan" class="block text-sm font-medium mb-1">Harapan Ayah Bunda untuk Semester 2 <span class="text-slate-400 font-normal">(opsional)</span></label>
-              <textarea id="harapan" name="harapan" rows="3" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none"></textarea>
-            </div>
             <div class="soal rounded-lg border border-transparent">
               <label for="saran" class="block text-sm font-medium mb-1">Saran dan masukan untuk Malika Islamic Boarding School <span class="text-red-500">*</span></label>
               <textarea id="saran" name="saran" rows="4" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none"></textarea>
             </div>
             <label class="flex items-start gap-3 bg-slate-50 rounded-lg p-4 cursor-pointer">
               <input type="checkbox" name="bersedia" value="Ya" class="mt-1 w-4 h-4 accent-malika-700">
-              <span class="text-sm text-slate-700">Saya bersedia dihubungi pihak sekolah untuk menindaklanjuti masukan ini.</span>
+              <span class="text-sm text-slate-700">Saya bersedia berkomunikasi lebih dalam untuk menindaklanjuti masukan ini.</span>
             </label>
           </div>
         </section>
@@ -207,9 +203,9 @@
   </div>
 </div>
 
-<script src="config.js?v=202612170811"></script>
-<script src="santri.js?v=202612170811"></script>
-<script src="pertanyaan.js?v=202612170811"></script>
+<script src="config.js?v=202612180800"></script>
+<script src="santri.js?v=202612180800"></script>
+<script src="pertanyaan.js?v=202612180800"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI, SKALA = window.SKALA, BAGIAN = window.BAGIAN_SKALA;
@@ -383,7 +379,7 @@
       ...BAGIAN.flatMap(b => b.pertanyaan.map(p => [p.id, `${p.id.toUpperCase()} ${p.teks}`])),
       ['rata_rata', 'Rata-rata Skala'], ['kepuasan_umum', 'Kepuasan Umum'], ['rekomendasi', 'Skor Rekomendasi (0-10)'],
       ['hal_terbaik', 'Hal Terbaik'], ['kendala', 'Kendala'], ['prioritas', 'Prioritas Ditingkatkan'],
-      ['harapan', 'Harapan Semester 2'], ['saran', 'Saran'], ['bersedia', 'Bersedia Dihubungi']
+      ['saran', 'Saran'], ['bersedia', 'Bersedia Dihubungi']
     ];
     const data = new URLSearchParams();
     const ambil = {
