@@ -1,14 +1,14 @@
 // =====================================================================
-//  DAFTAR PERTANYAAN SKALA (1–4)
+//  DAFTAR PERTANYAAN SKALA (1–4: Sangat Tidak Setuju … Sangat Setuju)
 //  Boleh ditambah/diubah. Kolom di Google Sheets ikut menyesuaikan otomatis.
 //  "id" jangan diubah setelah kuesioner mulai diisi, agar data tetap satu kolom.
 //  Untuk pertanyaan baru, pakai id yang belum pernah dipakai (berikutnya: q22).
 // =====================================================================
 window.SKALA = [
-  { nilai: 1, label: 'Tidak Puas', emoji: '😞' },
-  { nilai: 2, label: 'Kurang Puas', emoji: '😐' },
-  { nilai: 3, label: 'Puas', emoji: '🙂' },
-  { nilai: 4, label: 'Sangat Puas', emoji: '😍' }
+  { nilai: 1, label: 'Sangat Tidak Setuju', emoji: '😞' },
+  { nilai: 2, label: 'Tidak Setuju', emoji: '😐' },
+  { nilai: 3, label: 'Setuju', emoji: '🙂' },
+  { nilai: 4, label: 'Sangat Setuju', emoji: '😍' }
 ];
 
 window.BAGIAN_SKALA = [

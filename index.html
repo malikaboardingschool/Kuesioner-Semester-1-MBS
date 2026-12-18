@@ -203,9 +203,9 @@
   </div>
 </div>
 
-<script src="config.js?v=202612180800"></script>
-<script src="santri.js?v=202612180800"></script>
-<script src="pertanyaan.js?v=202612180800"></script>
+<script src="config.js?v=202612180805"></script>
+<script src="santri.js?v=202612180805"></script>
+<script src="pertanyaan.js?v=202612180805"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI, SKALA = window.SKALA, BAGIAN = window.BAGIAN_SKALA;
@@ -255,7 +255,7 @@
     <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-2">
       <i class="fas ${b.ikon} text-malika-600 mr-2"></i> ${esc(b.judul)}
     </h3>
-    <p class="text-sm text-slate-500 mb-5">Pilih penilaian yang paling sesuai dengan yang Ayah Bunda rasakan.</p>
+    <p class="text-sm text-slate-500 mb-5">Pilih seberapa setuju Ayah Bunda dengan setiap pernyataan.</p>
     <div class="space-y-4 mb-8">${b.pertanyaan.map(p => `
       <fieldset class="soal rounded-xl border border-slate-200 p-4" data-soal="${p.id}">
         <legend class="sr-only">${esc(p.teks)}</legend>
@@ -274,7 +274,12 @@
   $('langkah2').innerHTML = htmlBagian(BAGIAN[0]);
   $('langkah3').innerHTML = BAGIAN.slice(1).map(htmlBagian).join('');
 
-  $('kepuasanUmum').innerHTML = SKALA.slice().reverse().map(s => `
+  // Kepuasan umum tetap memakai pilihan Puas (bukan Setuju)
+  const KEPUASAN = [
+    { label: 'Sangat Puas', emoji: '😍' }, { label: 'Puas', emoji: '🙂' },
+    { label: 'Kurang Puas', emoji: '😐' }, { label: 'Tidak Puas', emoji: '😞' }
+  ];
+  $('kepuasanUmum').innerHTML = KEPUASAN.map(s => `
     <label class="skala cursor-pointer"><input type="radio" name="kepuasan_umum" value="${esc(s.label)}" class="sr-only">
       <span class="flex flex-col items-center gap-1 border border-slate-200 rounded-lg py-3 text-center"><span class="emo text-2xl">${s.emoji}</span><span class="text-sm font-medium">${esc(s.label)}</span></span>
     </label>`).join('');
