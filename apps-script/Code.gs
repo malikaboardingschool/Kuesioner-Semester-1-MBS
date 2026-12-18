@@ -45,8 +45,14 @@ function doPost(e) {
   }
 }
 
-/** Rekap ringkas untuk rekap.html. Butuh ?key=REKAP_KEY. Tidak mengirim nama wali maupun nomor WA. */
+/**
+ * GET ?aksi=terisi  → daftar "kelas|nama santri" yang sudah mengisi (tanpa kata sandi),
+ *                     dipakai formulir untuk mengunci nama yang sudah mengisi.
+ * GET ?key=REKAP_KEY → rekap untuk rekap.html. Tidak mengirim nama wali maupun nomor WA.
+ */
 function doGet(e) {
+  if ((e.parameter || {}).aksi === 'terisi') return json_({ ok: true, terisi: daftarTerisi_() });
+
   const key = PropertiesService.getScriptProperties().getProperty('REKAP_KEY');
   if (!key || (e.parameter.key || '') !== key) return json_({ ok: false, error: 'Kata sandi salah' });
 
@@ -64,6 +70,19 @@ function doGet(e) {
     judul: idx.map(i => judul[i]),
     baris: data.slice(1).map(r => idx.map(i => r[i] instanceof Date ? r[i].toISOString() : r[i]))
   });
+}
+
+function daftarTerisi_() {
+  const data = ambilSheet_().getDataRange().getValues();
+  if (data.length < 2) return [];
+  const iKelas = data[0].indexOf('Kelas'), iNama = data[0].indexOf('Nama Santri');
+  if (iKelas < 0 || iNama < 0) return [];
+  const set = {};
+  data.slice(1).forEach(r => {
+    const nama = String(r[iNama]).trim().replace(/\s+/g, ' ').toLowerCase();
+    if (nama) set[String(r[iKelas]).trim() + '|' + nama] = true;
+  });
+  return Object.keys(set);
 }
 
 function ambilSheet_() {

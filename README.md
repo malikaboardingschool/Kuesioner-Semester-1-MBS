@@ -16,6 +16,7 @@ Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban mas
 - 8 pertanyaan skala (akademik, tahfidz, ibadah, musyrif, kebersihan, makan/air/kesehatan, informasi kepesantrenan, sinergi sekolah–kepesantrenan).
 - Kepuasan umum + prioritas program yang perlu ditingkatkan.
 - Jawaban tersimpan otomatis di perangkat (aman bila halaman tertutup).
+- Nama santri yang walinya sudah mengisi otomatis terkunci ("✓ sudah mengisi"), dicek ulang ke Sheets sebelum kirim.
 - Peringatan bila santri yang sama sudah pernah diisi dari perangkat itu; tombol "Isi untuk santri lain" untuk wali dengan lebih dari satu anak.
 - Kolom Google Sheets dibuat otomatis mengikuti pertanyaan.
 - Halaman rekap: partisipasi per kelas, rata-rata per aspek, prioritas, masukan tertulis, dan **daftar santri yang walinya belum mengisi**.
