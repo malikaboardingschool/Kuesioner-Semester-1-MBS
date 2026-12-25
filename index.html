@@ -183,6 +183,7 @@
     </div>
   </div>
   <p class="text-center text-slate-500 text-sm mt-6">Jazakumullah khairan atas partisipasi Ayah Bunda.</p>
+  <p class="text-center mt-3"><a href="progres.html" class="text-sm font-medium text-malika-700 underline">Lihat progres pengisian per kelas</a></p>
   <p class="text-center mt-2"><a href="privasi.html" class="text-xs text-slate-500 underline">Kebijakan Privasi</a></p>
   <p class="text-center mt-2" id="bantuanWa"></p>
 </main>
@@ -196,12 +197,14 @@
     <p class="text-slate-500 text-sm mb-6">Terima kasih atas masukan yang berharga untuk kemajuan Malika Boarding School.</p>
     <button type="button" onclick="location.reload()" class="w-full py-3 rounded-xl bg-malika-800 text-white font-semibold">Selesai</button>
     <button type="button" id="btnIsiLagi" class="w-full py-2 mt-2 text-sm text-malika-700">Isi untuk santri lain</button>
+    <a href="progres.html" class="block py-2 text-sm text-malika-700">Lihat progres pengisian per kelas</a>
   </div>
 </div>
 
-<script src="config.js?v=202612250833"></script>
-<script src="santri.js?v=202612250833"></script>
-<script src="pertanyaan.js?v=202612250833"></script>
+<script src="config.js?v=202612250848"></script>
+<script src="santri.js?v=202612250848"></script>
+<script src="kelas.js?v=202612250848"></script>
+<script src="pertanyaan.js?v=202612250848"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI, SKALA = window.SKALA, BAGIAN = window.BAGIAN_SKALA;
@@ -236,7 +239,7 @@
       clearTimeout(batas);
       const j = await r.json();
       if (!j.ok || !Array.isArray(j.terisi)) return false;
-      TERISI = new Set(j.terisi);
+      TERISI = new Set(j.terisi.map(rapikanTerisi));
       if (kelasSel.value) isiSantri(santriSel.value);
       return true;
     } catch (err) {
@@ -425,7 +428,8 @@
     const data = new URLSearchParams();
     const ambil = {
       semester: K.SEMESTER, tahun_ajaran: K.TAHUN_AJARAN, rata_rata: rata.toFixed(2),
-      kelasSantri: kelasKirim, namaSantri: namaKirim, prioritas: fd.getAll('prioritas').join(', '), bersedia: fd.get('bersedia') ? 'Ya' : 'Tidak'
+      kelasSantri: 'Kelas ' + kelasKirim, // awalan mencegah Sheets mengubah 8.1 jadi tanggal
+      namaSantri: namaKirim, prioritas: fd.getAll('prioritas').join(', '), bersedia: fd.get('bersedia') ? 'Ya' : 'Tidak'
     };
     kolom.forEach(([k]) => data.append(k, k in ambil ? ambil[k] : (fd.get(k) || '').toString().trim()));
     data.append('_kolom', JSON.stringify(kolom));

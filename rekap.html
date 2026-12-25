@@ -74,9 +74,10 @@
   </div>
 </main>
 
-<script src="config.js?v=202612250833"></script>
-<script src="santri.js?v=202612250833"></script>
-<script src="pertanyaan.js?v=202612250833"></script>
+<script src="config.js?v=202612250848"></script>
+<script src="santri.js?v=202612250848"></script>
+<script src="kelas.js?v=202612250848"></script>
+<script src="pertanyaan.js?v=202612250848"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI;
@@ -95,6 +96,8 @@
       const r = await fetch(K.SCRIPT_URL + '?key=' + encodeURIComponent(kunci));
       const j = await r.json();
       if (!j.ok) throw new Error(j.error);
+      const iKelas = j.judul.indexOf('Kelas');
+      j.baris.forEach(r => { r[iKelas] = rapikanKelas(r[iKelas]); });
       data = j; $('galat').textContent = '';
       $('masuk').classList.add('hidden'); $('isi').classList.remove('hidden'); $('btnMuat').classList.remove('hidden');
       gambar();

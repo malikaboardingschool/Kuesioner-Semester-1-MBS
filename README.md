@@ -5,10 +5,11 @@ Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban mas
 | File | Isi |
 |---|---|
 | `index.html` | Formulir untuk wali santri (3 langkah) |
-| `progres.html` | Progres pengisian per kelas + pesan pengingat (tanpa kata sandi) |
+| `progres.html` | Progres per kelas: persentase untuk orang tua, nama yang belum untuk wali kelas (pakai kode) |
 | `rekap.html` | Rekap untuk pengelola (pakai kata sandi) |
 | `config.js` | **Pengaturan**: URL Apps Script, semester, tahun ajaran, buka/tutup |
 | `santri.js` | Daftar kelas & nama santri |
+| `kelas.js` | Mencegah Sheets membaca kelas 8.1 sebagai tanggal |
 | `pertanyaan.js` | Daftar pertanyaan skala 1–4 |
 | `apps-script/Code.gs` | Kode untuk Google Apps Script |
 
@@ -50,6 +51,7 @@ Setiap perubahan yang di-push ke `main` otomatis tayang dalam 1–2 menit.
 4. Salin **Client ID** (berakhiran `.apps.googleusercontent.com`) ke `GOOGLE_CLIENT_ID` di `config.js`. Client secret tidak diperlukan.
 
 ## Mengubah isi
+- Ganti kode wali kelas: jalankan `printf 'kode-baru' | shasum -a 256` (huruf kecil semua), lalu tempel hasilnya ke `KODE_WALAS_SHA256` di `config.js`. Kode ini hanya menyembunyikan nama di tampilan, bukan pengaman data rahasia.
 - Ganti semester / tahun ajaran, atau tutup kuesioner → `config.js`.
 - Tambah/ubah santri → `santri.js`.
 - Tambah pertanyaan → `pertanyaan.js` (beri `id` baru, mis. `q17`). Jangan ganti `id` lama setelah kuesioner berjalan.

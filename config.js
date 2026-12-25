@@ -16,6 +16,10 @@ window.KONFIG = {
   // Selama kosong, wali mengetik emailnya sendiri (wajib diisi).
   GOOGLE_CLIENT_ID: '982257448078-ubvkjvmeeocfr7osrqrii1tcv2qco5bh.apps.googleusercontent.com',
 
+  // Sidik (SHA-256) kode wali kelas untuk membuka daftar nama di progres.html.
+  // Kode aslinya tidak ditulis di sini. Cara mengganti kode ada di README.md.
+  KODE_WALAS_SHA256: '3a8f5297fb47c90354f5b04762495f029920c3733a4c0db57f6b2ba715674cc3',
+
   // Nomor WhatsApp admin untuk tombol bantuan (format 62xxxxxxxxxx). Kosongkan bila tidak perlu.
   WA_ADMIN: ''
 };
