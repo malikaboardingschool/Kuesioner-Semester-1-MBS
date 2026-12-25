@@ -135,7 +135,7 @@
           </h3>
           <div class="soal rounded-xl border border-slate-200 p-4 mb-8">
             <p class="font-medium mb-3">Secara umum, seberapa puas Ayah Bunda dengan layanan MBS selama Semester 1? <span class="text-red-500">*</span></p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="kepuasanUmum"></div>
+            <div class="grid grid-cols-4 gap-2" id="kepuasanUmum"></div>
           </div>
 
           <h3 class="text-lg font-semibold flex items-center border-l-4 border-malika-600 pl-3 mb-5">
@@ -312,13 +312,10 @@
   $('langkahAkhir').insertAdjacentHTML('beforebegin', BAGIAN.map(b =>
     `<section class="langkah" data-judul="${esc(b.judul)}">${htmlBagian(b)}</section>`).join(''));
 
-  const KEPUASAN = [
-    { label: 'Sangat Puas', emoji: '😍' }, { label: 'Puas', emoji: '🙂' },
-    { label: 'Kurang Puas', emoji: '😐' }, { label: 'Tidak Puas', emoji: '😞' }
-  ];
-  $('kepuasanUmum').innerHTML = KEPUASAN.map(s => `
+  // Urutan dan tampilan sama dengan soal skala, dari Tidak Puas ke Sangat Puas
+  $('kepuasanUmum').innerHTML = SKALA.map(s => `
     <label class="skala cursor-pointer"><input type="radio" name="kepuasan_umum" value="${esc(s.label)}" class="sr-only">
-      <span class="flex flex-col items-center gap-1 border border-slate-200 rounded-lg py-3 text-center"><span class="emo text-2xl">${s.emoji}</span><span class="text-sm font-medium">${esc(s.label)}</span></span>
+      <span class="flex flex-col items-center gap-1 border border-slate-200 rounded-lg py-2.5 px-1 text-center hover:bg-slate-50 transition"><span class="emo text-2xl">${s.emoji}</span><span class="text-[11px] sm:text-xs font-medium leading-tight">${esc(s.label)}</span></span>
     </label>`).join('');
   $('prioritas').innerHTML = PRIORITAS.map(p => `
     <label class="pil cursor-pointer"><input type="checkbox" name="prioritas" value="${esc(p)}" class="sr-only">
