@@ -88,7 +88,7 @@
               <div id="tombolGoogle" class="hidden mb-2"></div>
               <input id="email" name="email" type="email" inputmode="email" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@gmail.com"
                 class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-malika-500 outline-none">
-              <p id="infoEmail" class="text-xs text-slate-500 mt-1.5">Email dicatat bersama jawaban Ayah Bunda.</p>
+              <p id="infoEmail" class="text-xs text-slate-500 mt-1.5">Ketik manual email Ayah Bunda jika tidak bisa login dengan email.</p>
             </div>
             <div class="md:col-span-2 soal rounded-lg border border-transparent">
               <label for="namaWali" class="block text-sm font-medium mb-1">Nama lengkap wali <span class="text-red-500">*</span></label>
@@ -228,6 +228,8 @@
 
   // ----- Santri yang walinya sudah mengisi (diambil dari Google Sheets) -----
   let TERISI = new Set();
+  let daftarSiap = !K.SCRIPT_URL; // nama baru bisa dipilih setelah daftar yang sudah mengisi termuat
+  let pilihanTunda = '';
   const kunciTerisi = (kelas, nama) => kelas + '|' + String(nama).trim().replace(/\s+/g, ' ').toLowerCase();
   const sudahTerisi = (kelas, nama) => !!nama && TERISI.has(kunciTerisi(kelas, nama));
   async function muatTerisi() {
@@ -240,29 +242,38 @@
       const j = await r.json();
       if (!j.ok || !Array.isArray(j.terisi)) return false;
       TERISI = new Set(j.terisi.map(rapikanTerisi));
-      if (kelasSel.value) isiSantri(santriSel.value);
       return true;
     } catch (err) {
       console.warn('Daftar santri yang sudah mengisi gagal dimuat:', err);
       return false;
+    } finally {
+      const pilih = daftarSiap ? santriSel.value : pilihanTunda;
+      daftarSiap = true;
+      if (kelasSel.value) isiSantri(pilih);
     }
   }
 
   function isiSantri(pilih) {
     const kelas = kelasSel.value, ada = !!kelas;
     const daftar = (SANTRI[kelas] || []).slice().sort((a, b) => a.localeCompare(b, 'id'));
-    const jmlTerisi = daftar.filter(n => sudahTerisi(kelas, n)).length;
+    if (ada && !daftarSiap) {
+      pilihanTunda = pilih || '';
+      santriSel.innerHTML = '<option value="" disabled selected>Memuat nama santri...</option>';
+      santriSel.disabled = true;
+      return;
+    }
+    const sudah = daftar.filter(n => sudahTerisi(kelas, n)), belum = daftar.filter(n => !sudahTerisi(kelas, n));
+    const jmlTerisi = sudah.length;
     santriSel.innerHTML = '<option value="" disabled selected>— Pilih nama santri —</option>' +
-      daftar.map(n => sudahTerisi(kelas, n)
-        ? `<option value="${esc(n)}" disabled>${esc(n)} ✓ sudah mengisi</option>`
-        : `<option value="${esc(n)}">${esc(n)}</option>`).join('') +
-      (ada ? `<option value="${LAIN}">✏️ Nama tidak ada di daftar, tulis sendiri</option>` : '');
+      (belum.length ? `<optgroup label="Belum mengisi (${belum.length})">${belum.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>` : '') +
+      (ada ? `<option value="${LAIN}">✏️ Nama tidak ada di daftar, tulis sendiri</option>` : '') +
+      (sudah.length ? `<optgroup label="Sudah mengisi (${sudah.length})">${sudah.map(n => `<option value="${esc(n)}" disabled>✓ ${esc(n)}</option>`).join('')}</optgroup>` : '');
     santriSel.disabled = !ada;
     santriSel.classList.toggle('bg-slate-100', !ada);
     santriSel.classList.toggle('bg-white', ada);
     if (pilih && [...santriSel.options].some(o => o.value === pilih && !o.disabled)) santriSel.value = pilih;
     $('infoTerisi').classList.toggle('hidden', !jmlTerisi);
-    $('infoTerisi').textContent = `✓ ${jmlTerisi} dari ${daftar.length} santri di kelas ini sudah diisi walinya.`;
+    $('infoTerisi').textContent = `✓ ${jmlTerisi} dari ${daftar.length} santri di kelas ini sudah diisi walinya, tinggal ${belum.length}.`;
     aturNamaLain();
   }
   // Tampilkan kolom nama manual bila wali memilih "tulis sendiri"
