@@ -14,7 +14,7 @@ window.KONFIG = {
 
   // Client ID Google agar email wali terisi otomatis dari akun Google (lihat README.md).
   // Selama kosong, wali mengetik emailnya sendiri (wajib diisi).
-  GOOGLE_CLIENT_ID: '',
+  GOOGLE_CLIENT_ID: '982257448078-ubvkjvmeeocfr7osrqrii1tcv2qco5bh.apps.googleusercontent.com',
 
   // Nomor WhatsApp admin untuk tombol bantuan (format 62xxxxxxxxxx). Kosongkan bila tidak perlu.
   WA_ADMIN: ''
