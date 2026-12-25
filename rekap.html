@@ -20,6 +20,7 @@
       <h1 class="text-xl md:text-2xl font-bold">Rekap Evaluasi Wali Santri</h1>
       <p class="text-blue-100 text-sm" id="subjudul"></p>
     </div>
+    <a href="progres.html" class="text-sm bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"><i class="fas fa-list-check mr-1"></i>Progres kelas</a>
     <button id="btnMuat" class="hidden text-sm bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"><i class="fas fa-rotate mr-1"></i>Muat ulang</button>
   </div>
 </header>
@@ -73,9 +74,9 @@
   </div>
 </main>
 
-<script src="config.js?v=202612180824"></script>
-<script src="santri.js?v=202612180824"></script>
-<script src="pertanyaan.js?v=202612180824"></script>
+<script src="config.js?v=202612250803"></script>
+<script src="santri.js?v=202612250803"></script>
+<script src="pertanyaan.js?v=202612250803"></script>
 <script>
 (() => {
   const K = window.KONFIG, SANTRI = window.DATA_SANTRI;
@@ -126,7 +127,8 @@
       </div>`).join('');
 
     const aspek = J.map((j, i) => [j, i]).filter(([j]) => /^Q\d+ /.test(j))
-      .map(([j, i]) => [j.replace(/^Q\d+ /, ''), rata(B.map(r => Number(r[i])).filter(Boolean))]);
+      .map(([j, i]) => [j.replace(/^Q\d+ /, ''), rata(B.map(r => Number(r[i])).filter(Boolean))])
+      .filter(([, v]) => v > 0); // lewati kolom pertanyaan lama yang kosong
     $('aspek').innerHTML = aspek.map(([t, v]) => `
       <div>
         <div class="flex justify-between gap-3 text-xs mb-1"><span class="text-slate-600">${esc(t)}</span><b class="tnum ${v < 3 ? 'text-red-600' : 'text-slate-800'}">${v.toFixed(2)}</b></div>

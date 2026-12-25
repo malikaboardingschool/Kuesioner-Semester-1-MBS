@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Progres Pengisian per Kelas · MBS</title>
+<link rel="icon" href="https://iili.io/FsLlXA7.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'] } } } }</script>
+<style> body{background:#f1f5f9} .tnum{font-variant-numeric:tabular-nums} </style>
+</head>
+<body class="antialiased text-slate-800 min-h-screen pb-10">
+<header class="bg-gradient-to-br from-blue-900 to-blue-700 text-white px-4 py-6">
+  <div class="max-w-6xl mx-auto flex items-center gap-4">
+    <img src="https://iili.io/FsLlXA7.png" alt="" class="w-12 h-12 bg-white rounded-full p-1">
+    <div class="flex-1">
+      <h1 class="text-xl md:text-2xl font-bold">Progres Pengisian per Kelas</h1>
+      <p class="text-blue-100 text-sm" id="subjudul"></p>
+    </div>
+    <button id="btnMuat" class="text-sm bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"><i class="fas fa-rotate mr-1"></i>Muat ulang</button>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <p id="status" role="status" class="text-sm text-slate-600">Memuat data...</p>
+
+  <div id="isi" class="hidden space-y-6">
+    <section class="bg-white rounded-2xl shadow-sm p-5">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
+        <p><span id="totalSudah" class="text-3xl font-bold tnum"></span> <span id="totalDari" class="text-slate-500"></span></p>
+        <p id="totalBelum" class="text-sm font-medium text-slate-600"></p>
+      </div>
+      <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div id="totalBar" class="h-full bg-emerald-600 rounded-full"></div></div>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <label for="urut" class="text-sm text-slate-600">Urutkan</label>
+      <select id="urut" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+        <option value="kelas">Menurut kelas</option>
+        <option value="rendah">Progres terendah dulu</option>
+      </select>
+    </div>
+
+    <div id="kelas" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+  </div>
+</main>
+
+<script src="config.js?v=202612250803"></script>
+<script src="santri.js?v=202612250803"></script>
+<script>
+(() => {
+  const K = window.KONFIG, SANTRI = window.DATA_SANTRI;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const rapi = s => String(s).trim().replace(/\s+/g, ' ').toLowerCase();
+  const LINK = new URL('./', location.href).href;
+  let data = [];
+  $('subjudul').textContent = `Kuesioner ${K.SEMESTER} · TA ${K.TAHUN_AJARAN}`;
+
+  async function muat() {
+    $('status').textContent = 'Memuat data...'; $('btnMuat').disabled = true;
+    try {
+      const r = await fetch(K.SCRIPT_URL + '?aksi=terisi&t=' + Date.now());
+      const j = await r.json();
+      if (!j.ok || !Array.isArray(j.terisi)) throw new Error(j.error || 'jawaban server tidak dikenali');
+      const terisi = new Set(j.terisi);
+      data = Object.entries(SANTRI).map(([kelas, daftar]) => {
+        const urut = daftar.slice().sort((a, b) => a.localeCompare(b, 'id'));
+        const sudah = urut.filter(n => terisi.has(kelas + '|' + rapi(n)));
+        const belum = urut.filter(n => !terisi.has(kelas + '|' + rapi(n)));
+        // Nama yang diketik sendiri oleh wali dan tidak cocok dengan daftar santri
+        const kenal = new Set(daftar.map(rapi));
+        const lain = [...terisi].filter(t => t.startsWith(kelas + '|')).map(t => t.slice(kelas.length + 1)).filter(n => !kenal.has(n));
+        return { kelas, total: daftar.length, sudah, belum, lain };
+      });
+      gambar();
+      $('isi').classList.remove('hidden');
+      $('status').textContent = 'Data per ' + new Date().toLocaleString('id-ID', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      $('status').textContent = 'Gagal memuat data: ' + e.message + '. Tekan "Muat ulang" untuk mencoba lagi.';
+    } finally { $('btnMuat').disabled = false; }
+  }
+
+  const pesan = d => `Assalamu'alaikum Ayah Bunda wali santri Kelas ${d.kelas}.
+
+Mohon kesediaannya mengisi Kuesioner Evaluasi ${K.SEMESTER} Malika Islamic Boarding School, sekitar 3 menit:
+${LINK}
+
+Sudah mengisi: ${d.sudah.length} dari ${d.total} santri.
+Yang masih kami tunggu, wali dari ananda:
+${d.belum.map((n, i) => `${i + 1}. ${n}`).join('\n')}
+
+Bila sudah mengisi, mohon abaikan pesan ini. Jazakumullah khairan.`;
+
+  function gambar() {
+    const total = data.reduce((a, d) => a + d.total, 0), sudah = data.reduce((a, d) => a + d.sudah.length, 0);
+    const persen = Math.round(sudah / total * 100);
+    $('totalSudah').textContent = persen + '%';
+    $('totalDari').textContent = `${sudah} dari ${total} santri sudah diisi walinya`;
+    $('totalBelum').textContent = `${total - sudah} belum mengisi`;
+    $('totalBar').style.width = sudah / total * 100 + '%';
+
+    const terbuka = new Set([...document.querySelectorAll('#kelas details[open]')].map(d => d.dataset.kelas));
+    const urut = data.slice();
+    if ($('urut').value === 'rendah') urut.sort((a, b) => a.sudah.length / a.total - b.sudah.length / b.total);
+    $('kelas').innerHTML = urut.map(d => {
+      const p = Math.round(d.sudah.length / d.total * 100), selesai = !d.belum.length;
+      return `<section class="bg-white rounded-2xl shadow-sm p-5">
+        <div class="flex items-baseline justify-between mb-2">
+          <h2 class="font-semibold text-lg">Kelas ${esc(d.kelas)}</h2>
+          <span class="font-bold tnum ${selesai ? 'text-emerald-700' : ''}">${p}%</span>
+        </div>
+        <div class="h-2 bg-slate-100 rounded-full overflow-hidden mb-2"><div class="h-full bg-emerald-600 rounded-full" style="width:${d.sudah.length / d.total * 100}%"></div></div>
+        <p class="text-sm text-slate-600 tnum mb-3">${d.sudah.length} sudah · ${d.belum.length} belum · ${d.total} santri</p>
+        ${selesai ? '<p class="text-sm font-medium text-emerald-700">Semua wali sudah mengisi ✓</p>' : `
+        <details data-kelas="${esc(d.kelas)}" ${terbuka.has(d.kelas) ? 'open' : ''} class="text-sm mb-3">
+          <summary class="cursor-pointer font-medium text-blue-800">Lihat yang belum mengisi</summary>
+          <ol class="list-decimal pl-6 mt-2 space-y-1 text-slate-700">${d.belum.map(n => `<li>${esc(n)}</li>`).join('')}</ol>
+        </details>
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+          <button data-salin="${esc(d.kelas)}" class="border border-slate-300 hover:bg-slate-50 rounded-lg py-2"><i class="fas fa-copy mr-1"></i>Salin pesan</button>
+          <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(pesan(d))}" class="text-center bg-green-700 hover:bg-green-800 text-white rounded-lg py-2"><i class="fab fa-whatsapp mr-1"></i>WhatsApp</a>
+        </div>`}
+        ${d.lain.length ? `<p class="text-xs text-slate-500 mt-3">Nama ditulis sendiri, belum cocok dengan daftar: ${d.lain.map(esc).join(', ')}</p>` : ''}
+      </section>`;
+    }).join('');
+  }
+
+  $('kelas').addEventListener('click', async e => {
+    const b = e.target.closest('[data-salin]'); if (!b) return;
+    const teks = pesan(data.find(d => d.kelas === b.dataset.salin));
+    const asli = b.innerHTML;
+    try { await navigator.clipboard.writeText(teks); b.textContent = 'Tersalin ✓'; }
+    catch { window.prompt('Salin pesan ini:', teks); }
+    setTimeout(() => { b.innerHTML = asli; }, 2000);
+  });
+  $('urut').addEventListener('change', gambar);
+  $('btnMuat').addEventListener('click', muat);
+  muat();
+})();
+</script>
+</body>
+</html>

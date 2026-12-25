@@ -4,7 +4,8 @@ Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban mas
 
 | File | Isi |
 |---|---|
-| `index.html` | Formulir untuk wali santri (4 langkah) |
+| `index.html` | Formulir untuk wali santri (3 langkah) |
+| `progres.html` | Progres pengisian per kelas + pesan pengingat (tanpa kata sandi) |
 | `rekap.html` | Rekap untuk pengelola (pakai kata sandi) |
 | `config.js` | **Pengaturan**: URL Apps Script, semester, tahun ajaran, buka/tutup |
 | `santri.js` | Daftar kelas & nama santri |
@@ -12,8 +13,9 @@ Formulir evaluasi untuk wali santri, di-hosting di **GitHub Pages**. Jawaban mas
 | `apps-script/Code.gs` | Kode untuk Google Apps Script |
 
 ## Fitur
-- 4 langkah dengan bilah progres, nyaman diisi dari HP.
-- 8 pertanyaan skala (akademik, tahfidz, ibadah, musyrif, kebersihan, makan/air/kesehatan, informasi kepesantrenan, sinergi sekolah–kepesantrenan).
+- 3 langkah dengan bilah progres, nyaman diisi dari HP.
+- Email wali wajib diisi (bisa otomatis dari akun Google, lihat bagian 3).
+- 8 pertanyaan skala, sama dengan kuesioner Feedback Wali Santri sebelumnya.
 - Kepuasan umum + prioritas program yang perlu ditingkatkan.
 - Jawaban tersimpan otomatis di perangkat (aman bila halaman tertutup).
 - Nama santri yang walinya sudah mengisi otomatis terkunci ("✓ sudah mengisi"), dicek ulang ke Sheets sebelum kirim.
@@ -41,9 +43,15 @@ Rekap: `https://<akun>.github.io/<nama-repo>/rekap.html`
 
 Setiap perubahan yang di-push ke `main` otomatis tayang dalam 1–2 menit.
 
+## 3. Email otomatis dari akun Google (opsional)
+1. Buka https://console.cloud.google.com, buat project baru.
+2. **Google Auth Platform**: isi nama aplikasi dan email, pilih Audience **External**, lalu **Publish app**.
+3. **Clients → Create client → Web application**. Pada *Authorized JavaScript origins* isi `https://malikaboardingschool.github.io`.
+4. Salin **Client ID** (berakhiran `.apps.googleusercontent.com`) ke `GOOGLE_CLIENT_ID` di `config.js`. Client secret tidak diperlukan.
+
 ## Mengubah isi
 - Ganti semester / tahun ajaran, atau tutup kuesioner → `config.js`.
 - Tambah/ubah santri → `santri.js`.
 - Tambah pertanyaan → `pertanyaan.js` (beri `id` baru, mis. `q17`). Jangan ganti `id` lama setelah kuesioner berjalan.
 
-> **Penting setelah mengubah `config.js`, `santri.js`, atau `pertanyaan.js`:** ganti angka `?v=...` pada tag `<script>` di `index.html` dan `rekap.html` (misalnya dengan tanggal dan jam saat itu). Tanpa ini, HP wali bisa tetap memakai versi lama dari cache.
+> **Penting setelah mengubah `config.js`, `santri.js`, atau `pertanyaan.js`:** ganti angka `?v=...` pada tag `<script>` di `index.html`, `rekap.html`, dan `progres.html` (misalnya dengan tanggal dan jam saat itu). Tanpa ini, HP wali bisa tetap memakai versi lama dari cache.
